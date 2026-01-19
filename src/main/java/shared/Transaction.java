@@ -8,22 +8,31 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "transactions")
 public class Transaction {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private int id;
+
     private LocalDateTime dateTime;
+
     @Enumerated(EnumType.STRING)
     private TransactionType transactionType;
+
     @ManyToOne
     private Account fromAccount;
+
     @ManyToOne
     private Account toAccount;
+
     @Enumerated(EnumType.STRING)
     private Currency fromCurrency;
+
     private BigDecimal amountFrom;
+
     @Enumerated(EnumType.STRING)
     private Currency toCurrency;
+
     private BigDecimal amountTo;
 
     public Transaction() {

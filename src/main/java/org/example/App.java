@@ -211,9 +211,11 @@ public class App {
         Long clientId = Long.parseLong(sc.nextLine());
         Currency currency = inputCurrency("Enter the currency (UAH/USD/EUR): ", false);
         Account account = banking.getAccountByCurrency(clientId, currency);
+
         if (account == null) {
             throw new IllegalStateException("The client has no account in currency: (" + currency + ")");
         }
+
         BigDecimal amount = inputPositiveDecimal("Enter the amount (" + currency + "): ");
         banking.deposit(account.getId(), amount);
     }
@@ -223,33 +225,44 @@ public class App {
         Long clientFromId = Long.parseLong(sc.nextLine());
         System.out.print("client to ID: ");
         Long clientToId = Long.parseLong(sc.nextLine());
+
         Currency currency = inputCurrency("Enter the currency (UAH/USD/EUR): ", false);
         Account accountFrom = banking.getAccountByCurrency(clientFromId, currency);
+
         if (accountFrom == null) {
             throw new IllegalStateException("The client " + clientFromId + " has no account in currency: (" + currency + ")");
         }
+
         Account accountTo = banking.getAccountByCurrency(clientToId, currency);
+
         if (accountTo == null) {
             throw new IllegalStateException("The client " + clientToId + " has no account in currency: (" + currency + ")");
         }
+
         BigDecimal amount = inputPositiveDecimal("Enter the amount (" + currency + "): ");
+
         banking.transfer(accountFrom.getId(), accountTo.getId(), amount);
     }
 
     private static void conversion() {
         System.out.print("client ID: ");
         Long id = Long.parseLong(sc.nextLine());
+
         Currency from = inputCurrency("Enter the currency from (UAH/USD/EUR): ", false);
         Currency to = inputCurrency("Enter the currency to (UAH/USD/EUR): ", false);
+
         BigDecimal amount = inputPositiveDecimal("Enter the amount (" + from + "): ");
+
         banking.conversion(id, from, to, amount);
     }
 
     //service
     private static Currency inputCurrency(String title, boolean withoutHRN) {
+
         while (true) {
             System.out.print(title);
             String input = sc.nextLine().trim().toUpperCase();
+
             try {
                 Currency currency = Currency.valueOf(input);
                 if (withoutHRN && currency == Currency.UAH) {
@@ -259,6 +272,7 @@ public class App {
             } catch (IllegalArgumentException e) {
                 System.out.println("Invalid currency");
             }
+
         }
     }
 
@@ -280,6 +294,7 @@ public class App {
     }
 
     private static void callWithCatch(Runnable method) {
+
         try {
             method.run();
         } catch (Exception e) {
